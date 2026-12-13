@@ -111,6 +111,8 @@ a:hover {
   border: 1px solid var(--border);
   border-radius: var(--radius);
   box-shadow: var(--shadow);
+  transition: background-color 0.2s ease, border-color 0.2s ease,
+    box-shadow 0.2s ease, transform 0.2s ease;
 }
 
 .navbar {
@@ -203,12 +205,16 @@ a:hover {
   font-weight: 600;
   cursor: pointer;
   transition: background-color 0.15s ease, border-color 0.15s ease,
-    color 0.15s ease, opacity 0.15s ease;
+    color 0.15s ease, opacity 0.15s ease, transform 0.12s ease;
   text-decoration: none;
 }
 
 .btn:hover {
   text-decoration: none;
+}
+
+.btn:active:not(:disabled) {
+  transform: scale(0.97);
 }
 
 .btn:disabled {
@@ -277,6 +283,15 @@ a:hover {
   min-width: 78px;
 }
 
+.theme-toggle span:first-child {
+  display: inline-block;
+  transition: transform 0.25s ease;
+}
+
+.theme-toggle:hover span:first-child {
+  transform: rotate(20deg) scale(1.1);
+}
+
 .auth-wrapper {
   display: flex;
   justify-content: center;
@@ -288,6 +303,7 @@ a:hover {
   width: 100%;
   max-width: 440px;
   padding: 32px;
+  animation: fadeSlideUp 0.3s ease-out both;
 }
 
 .auth-header h1 {
@@ -379,6 +395,7 @@ a:hover {
   margin-bottom: 16px;
   font-size: 0.9rem;
   font-weight: 500;
+  animation: fadeSlideUp 0.2s ease-out both;
 }
 
 .alert-error {
@@ -394,6 +411,7 @@ a:hover {
   gap: 16px;
   margin-bottom: 24px;
   flex-wrap: wrap;
+  animation: fadeSlideUp 0.28s ease-out both;
 }
 
 .dashboard-header h1 {
@@ -418,6 +436,24 @@ a:hover {
   display: flex;
   flex-direction: column;
   gap: 6px;
+  animation: fadeSlideUp 0.3s ease-out both;
+}
+
+.stat-card:nth-child(2) {
+  animation-delay: 0.04s;
+}
+
+.stat-card:nth-child(3) {
+  animation-delay: 0.08s;
+}
+
+.stat-card:nth-child(4) {
+  animation-delay: 0.12s;
+}
+
+.stat-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--border-hover);
 }
 
 .stat-label {
@@ -451,6 +487,7 @@ a:hover {
 
 .task-form {
   padding: 24px;
+  animation: fadeSlideUp 0.24s ease-out both;
 }
 
 .task-form-header {
@@ -563,6 +600,32 @@ a:hover {
   display: flex;
   flex-direction: column;
   gap: 12px;
+  animation: cardPopIn 0.28s ease-out both;
+}
+
+.tasks-grid .task-card:nth-child(2) {
+  animation-delay: 0.03s;
+}
+
+.tasks-grid .task-card:nth-child(3) {
+  animation-delay: 0.06s;
+}
+
+.tasks-grid .task-card:nth-child(4) {
+  animation-delay: 0.09s;
+}
+
+.tasks-grid .task-card:nth-child(5) {
+  animation-delay: 0.12s;
+}
+
+.tasks-grid .task-card:nth-child(6) {
+  animation-delay: 0.15s;
+}
+
+.task-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--border-hover);
 }
 
 .task-card-top {
@@ -579,6 +642,7 @@ a:hover {
   border-radius: 999px;
   font-size: 0.78rem;
   font-weight: 700;
+  transition: background-color 0.2s ease, color 0.2s ease;
 }
 
 .badge-pending {
@@ -656,6 +720,7 @@ a:hover {
   display: inline-flex;
   align-items: center;
   gap: 6px;
+  animation: fadeIn 0.18s ease-out both;
 }
 
 .pagination {
@@ -691,6 +756,10 @@ a:hover {
   gap: 12px;
 }
 
+.empty-state {
+  animation: fadeSlideUp 0.28s ease-out both;
+}
+
 .empty-state h2 {
   margin: 0;
 }
@@ -709,9 +778,50 @@ a:hover {
   animation: spin 0.75s linear infinite;
 }
 
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes fadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes cardPopIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
 @keyframes spin {
   to {
     transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
   }
 }
 
